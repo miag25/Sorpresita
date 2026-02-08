@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi chinito 💕</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  height:100vh;
+  background:linear-gradient(to top,#1e1b4b,#020617);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* ESCENA */
+.scene{
+  position:relative;
+  width:100%;
+  height:100%;
+}
+
+/* OSITOS */
+.bear{
+  width:110px;
+  height:110px;
+  background:#c49a6c;
+  border-radius:50%;
+  position:absolute;
+  bottom:120px;
+}
+
+/* OREJAS */
+.bear::before,.bear::after{
+  content:"";
+  position:absolute;
+  top:-20px;
+  width:35px;
+  height:35px;
+  background:#c49a6c;
+  border-radius:50%;
+}
+.bear::before{left:10px;}
+.bear::after{right:10px;}
+
+/* BRAZOS */
+.arm{
+  position:absolute;
+  width:28px;
+  height:60px;
+  background:#c49a6c;
+  border-radius:20px;
+  top:50px;
+}
+.left{left:-15px;}
+.right{right:-15px;}
+
+/* OSITA */
+.osita{
+  left:15%;
+  animation:read 4s infinite;
+}
+
+/* OSITO */
+.osito{
+  right:15%;
+}
+
+/* LIBRO */
+.book{
+  position:absolute;
+  top:75px;
+  left:50%;
+  transform:translateX(-50%);
+  width:80px;
+  height:50px;
+  background:#8b5cf6;
+  border-radius:6px;
+  font-size:11px;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  animation:page 1.5s infinite;
+}
+
+@keyframes page{
+  0%{transform:translateX(-50%) rotateY(0);}
+  50%{transform:translateX(-50%) rotateY(25deg);}
+  100%{transform:translateX(-50%) rotateY(0);}
+}
+
+@keyframes read{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+/* CAMINAR */
+.walk-osita{
+  animation:walkOsita 6s forwards;
+}
+.walk-osito{
+  animation:walkOsito 6s forwards;
+}
+
+@keyframes walkOsita{
+  to{left:40%;}
+}
+@keyframes walkOsito{
+  to{right:40%;}
+}
+
+/* ABRAZO */
+.hug .left{
+  animation:hugLeft 2s infinite;
+}
+.hug .right{
+  animation:hugRight 2s infinite;
+}
+
+@keyframes hugLeft{
+  50%{transform:rotate(50deg);}
+}
+@keyframes hugRight{
+  50%{transform:rotate(-50deg);}
+}
+
+/* CORAZONES */
+.heart{
+  position:absolute;
+  font-size:18px;
+  color:pink;
+  animation:float 4s infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-120px);opacity:0;}
+}
+
+/* MÚSICA */
+.music{
+  position:fixed;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+}
+.music button{
+  background:linear-gradient(45deg,#ff5fa2,#c77dff);
+  border:none;
+  padding:12px 22px;
+  border-radius:30px;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <!-- OSITA -->
+  <div class="bear osita" id="osita">
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+    <div class="book">Voy conociendo<br> a mi chinito 💕</div>
+  </div>
+
+  <!-- OSITO -->
+  <div class="bear osito" id="osito">
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+  </div>
+
+  <!-- CORAZONES -->
+  <div class="heart" style="left:45%;bottom:260px;">💗</div>
+  <div class="heart" style="left:50%;bottom:250px;">💖</div>
+  <div class="heart" style="left:55%;bottom:260px;">💞</div>
+
+</div>
+
+<!-- MÚSICA -->
+<div class="music">
+  <button onclick="start()">▶️ Reproducir música 💖</button>
+</div>
+
+<iframe id="musicPlayer" style="display:none" allow="autoplay"></iframe>
+
+<script>
+function start(){
+  document.getElementById("musicPlayer").src=
+  "https://www.youtube.com/embed/3bF6GZq4Z6c?autoplay=1&loop=1&playlist=3bF6GZq4Z6c";
+
+  setTimeout(()=>{
+    osita.classList.add("walk-osita");
+    osito.classList.add("walk-osito");
+  },4000);
+
+  setTimeout(()=>{
+    osita.classList.add("hug");
+    osito.classList.add("hug");
+  },10000);
+}
+</script>
+
+</body>
+  </html>
